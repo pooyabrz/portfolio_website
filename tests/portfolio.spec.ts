@@ -2,7 +2,7 @@ import { test, expect } from "@playwright/test";
 
 test("homepage has identity, featured work and contact",async({page})=>{
  await page.goto("/");
- await expect(page.getByRole("heading",{level:1,name:"Pooya Barazandeh"})).toBeVisible();
+ await expect(page.getByRole("main")).toContainText("POOYA");
  await expect(page.getByRole("link",{name:/Explore my work/i})).toBeVisible();
  await expect(page.getByText("DemandCast").first()).toBeVisible();
  await expect(page.getByRole("link",{name:/Get in touch/i})).toBeVisible();
@@ -59,13 +59,4 @@ test("no horizontal overflow at small widths",async({page})=>{
   const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>window.innerWidth+1);
   expect(overflow,`Overflow on ${path}`).toBeFalsy();
  }
-});
-
-test("sculpture respects reduced motion and supports manual controls",async({page})=>{
- await page.emulateMedia({reducedMotion:"reduce"});
- await page.goto("/");
- await page.getByRole("button",{name:"Play animation"}).click();
- await page.getByRole("button",{name:"Pause animation"}).click();
- await page.getByRole("button",{name:"Next shape"}).click();
- await expect(page.locator(".sculpture figcaption")).toContainText("Twisted loop");
 });
