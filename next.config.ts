@@ -7,6 +7,7 @@ const config: NextConfig = {
   trailingSlash: true,
   images: { unoptimized: true },
   basePath,
+  devIndicators: false,
   reactStrictMode: true
 };
 export default config;
