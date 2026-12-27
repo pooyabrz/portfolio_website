@@ -1,0 +1,27 @@
+export const experiments = [
+  [
+    "neural-network",
+    "Neural network",
+    "AI / ML",
+    "Trace a signal through two hidden layers and train on one example.",
+  ],
+  ["pathfinding", "Pathfinding", "Algorithms", "Compare routes through obstacles and expensive terrain."],
+  ["gridworld", "Gridworld", "AI / ML", "Learn an action policy with tabular Q-learning."],
+  ["optimization", "Gradient descent", "Optimization", "Compare momentum and Adam on a quadratic surface."],
+  ["attention", "Transformer attention", "AI / ML", "See how a token attends to its neighbours."],
+  ["clustering", "K-means clustering", "Data Science", "Group points by their distance from moving centres."],
+  ["signals", "Signal processing", "Signal Processing", "Find a sine wave in a noisy sequence of samples."],
+  ["embeddings", "Embedding explorer", "AI / ML", "Compare neighbours in a synthetic vector space."],
+  ["knowledge-tracing", "Knowledge tracing", "AI / ML", "Update a mastery estimate after each answer."],
+  ["recommendation", "Recommendation", "Data Science", "Rank unseen items using other users’ ratings."],
+  ["scheduling", "CPU scheduling", "Computer Systems", "Compare process waiting times on one core."],
+  ["sorting", "Sorting", "Algorithms", "Follow each comparison and swap."],
+  ["graphs", "Graph algorithms", "Algorithms", "Explore shortest paths in a weighted network."],
+  [
+    "portfolio",
+    "Portfolio optimization",
+    "Optimization",
+    "Explore a simplified two-asset risk and return model.",
+  ],
+  ["vision", "Computer vision", "AI / ML", "Apply pixel filters to a tiny generated image."],
+] as const;

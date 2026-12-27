@@ -4,15 +4,11 @@ A claymorphism restyling of the original fully functional, art-directed, data-dr
 
 **Next.js App Router · React 19 · TypeScript · CSS design tokens · SVG artwork · static export · accessible interactions.** No backend, database, API keys, hosted image assets or paid services are required.
 
-## What changed in this edition
+## Living Portfolio 2.0
 
-**Only the visual design system changed.** All existing routes, personal details, projects, interactions, accessibility patterns, SEO metadata, GitHub Pages configuration, keyboard shortcuts, and the archived Persian portfolio remain as they were.
+The original editorial portfolio now includes an interactive SVG neural sculpture, optional Canvas backgrounds, a research profile, a GitHub dashboard, project walkthroughs, a skill constellation and 15 local Lab experiments. The settings button in the header controls motion, cursor effects, backgrounds and viewing modes. Ctrl/Cmd+K opens the command palette. The original network, projects, CV, portrait and Persian archive remain available.
 
-The new styling lives in `src/app/claymorphism.css`, imported **after** `globals.css` from `src/app/layout.tsx`. Remove that import to return to the previous visual design. The `themeColor` meta colors in the layout were updated to match the new background palette.
-
-The updated look uses inflated pastel surfaces, beveled rounded cards, light/dark clay shadows, inset filter/search controls, molded project-art frames, and touch-friendly navigation. The pre-existing five accent presets still work. `prefers-reduced-motion` remains supported.
-
-**Visual QA:** Static page-layout previews were checked at 320, 375, and 1440 pixels in light and dark mode, with no horizontal overflow. These are layout previews, not a complete live application or Lighthouse audit. The original production build check still requires an npm install on a machine with registry access.
+See [implementation and QA notes](LIVING.md) for limitations, feature switches, data refresh, validation and deployment.
 
 ## Local setup
 
@@ -32,8 +28,6 @@ npm run build
 
 The complete site is exported to `out/`.
 
-**Note:** The supplied ZIP was authored in an offline environment where the npm registry was not reachable. Dependency installation and a full Next.js production build must therefore be run on your machine or in GitHub Actions; neither is represented as having passed here.
-
 ## Contents
 
 | Path | Purpose |
@@ -43,12 +37,17 @@ The complete site is exported to `out/`.
 | `src/app/work/[slug]/page.tsx` | Ten static, crawlable case studies with expandable technical notes |
 | `src/app/about/page.tsx` | Experience, research, skills, education |
 | `src/app/lab/page.tsx` | Working toy neural-network forward-pass visualizer |
+| `src/app/lab/[slug]/page.tsx` | Static experiment pages |
+| `src/app/research/page.tsx` | Research, teaching and project evidence |
+| `src/app/github/page.tsx` | Public repository snapshot |
+| `src/app/explore/page.tsx` | Local portfolio search, terminal and gravity |
+| `src/app/living.css` | Additional surfaces, motion, experiments and controls |
 | `src/app/contact/page.tsx` | Contact options and email copy |
 | `src/components/*` | Project artwork, interactive hero, theme controls, command palette, nav |
 | `src/content/projects.ts` | **Edit project descriptions, availability, order and featured status here** |
 | `src/content/profile.ts` | **Edit profile details, timeline, toolkit, research here** |
 | `src/app/globals.css` | Original responsive structure, theme tokens, accent presets, motion rules |
-| `src/app/claymorphism.css` | **New visual-only claymorphism layer**: light/dark surfaces, shadows, buttons, panels, responsive refinements |
+| `src/app/claymorphism.css` | Claymorphism layer: light/dark surfaces, shadows, buttons, panels, responsive refinements |
 | `public/CV.pdf` | Original submitted CV, unmodified |
 | `public/profile.jpg` | Original submitted portrait, unmodified |
 | `public/classic/` | Original bilingual HTML portfolio (Persian version available from header) |
@@ -97,4 +96,4 @@ Performance, WCAG 2.2 AA, Lighthouse and Core Web Vitals targets from the PRD ar
 
 ## Privacy
 
-This edition uses no tracking cookies, analytics, contact-form API or third-party embedded scripts. Theme/accent choice is stored locally in the visitor's browser. The only publicly provided direct contact channel is the email from the supplied portfolio.
+This edition uses no tracking cookies, analytics, contact-form API or third-party embedded scripts. Theme, accent and experience preferences are stored locally in the visitor's browser. The only publicly provided direct contact channel is the email from the supplied portfolio.

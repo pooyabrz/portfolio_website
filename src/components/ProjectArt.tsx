@@ -4,7 +4,7 @@ export function ProjectArt({ project, detailed = false }: { project: Project; de
   const kind = project.art;
   const white = "rgba(255,255,255,.85)";
   return (
-    <div className={`project-art art-${project.color} ${detailed ? "project-art--wide" : ""}`} aria-hidden="true">
+    <div style={{viewTransitionName:"art-"+project.slug}} data-art={kind} className={`project-art art-${project.color} ${detailed ? "project-art--wide" : ""}`} aria-hidden="true">
       <div className="art-watermark">{project.id.toUpperCase()}</div>
       <svg viewBox="0 0 760 520" fill="none" role="presentation" focusable="false" preserveAspectRatio="xMidYMid meet">
         {kind === "forecast" && <>

@@ -60,3 +60,16 @@ test("no horizontal overflow at small widths",async({page})=>{
   expect(overflow,`Overflow on ${path}`).toBeFalsy();
  }
 });
+
+test("homepage shortcuts and experience details are accessible", async ({ page }) => {
+  await page.goto("/");
+  const hero = page.locator(".hero-section");
+  await expect(hero.getByRole("link", { name: "Download CV" })).toHaveAttribute("href", /\/CV\.pdf$/);
+  await expect(hero.getByRole("link", { name: "GitHub profile" })).toHaveAttribute("href", "https://github.com/pooyabrz");
+  await expect(hero.getByRole("link", { name: "Email Pooya" })).toHaveAttribute("href", /^mailto:/);
+
+  const chapter = page.locator(".timeline-mini-row").first();
+  const position = await chapter.getByRole("heading").innerText();
+  await chapter.click();
+  await expect(page.locator(".about-timeline-item:target h3")).toHaveText(position);
+});
